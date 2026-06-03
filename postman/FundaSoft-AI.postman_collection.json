@@ -1,0 +1,750 @@
+{
+  "info": {
+    "_postman_id": "d47cce33-4838-4e35-bb8f-fundasoftai",
+    "name": "FundaSoft AI - Backend REST API",
+    "description": "Coleccion demo para mostrar las funcionalidades principales del backend FundaSoft AI. Ejecuta los requests en orden desde 01 hasta 06 para que se creen automaticamente las variables de IDs.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "adminEmail",
+      "value": ""
+    },
+    {
+      "key": "profesionalEmail",
+      "value": ""
+    },
+    {
+      "key": "cuidadorEmail",
+      "value": ""
+    },
+    {
+      "key": "pacienteEmail",
+      "value": ""
+    },
+    {
+      "key": "adminId",
+      "value": ""
+    },
+    {
+      "key": "profesionalId",
+      "value": ""
+    },
+    {
+      "key": "cuidadorId",
+      "value": ""
+    },
+    {
+      "key": "pacienteId",
+      "value": ""
+    },
+    {
+      "key": "testId",
+      "value": ""
+    },
+    {
+      "key": "evaluacionId",
+      "value": ""
+    },
+    {
+      "key": "informeId",
+      "value": ""
+    },
+    {
+      "key": "numeroDocumentoPaciente",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "01 - Auth y usuarios",
+      "item": [
+        {
+          "name": "Registrar administrador",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set('adminEmail', `admin.${Date.now()}@fundasoft.org`);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Administrador creado', function () { pm.response.to.have.status(200); });",
+                  "const json = pm.response.json();",
+                  "pm.collectionVariables.set('adminId', json.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombreCompleto\": \"Admin Demo\",\n  \"correo\": \"{{adminEmail}}\",\n  \"contrasena\": \"123456\",\n  \"rol\": \"ADMINISTRADOR\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "register"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Login administrador",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Login exitoso', function () { pm.response.to.have.status(200); });",
+                  "const json = pm.response.json();",
+                  "pm.collectionVariables.set('token', json.token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"correo\": \"{{adminEmail}}\",\n  \"contrasena\": \"123456\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Registrar profesional",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set('profesionalEmail', `profesional.${Date.now()}@fundasoft.org`);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Profesional creado', function () { pm.response.to.have.status(200); });",
+                  "const json = pm.response.json();",
+                  "pm.collectionVariables.set('profesionalId', json.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombreCompleto\": \"Profesional Demo\",\n  \"correo\": \"{{profesionalEmail}}\",\n  \"contrasena\": \"123456\",\n  \"rol\": \"PROFESIONAL\",\n  \"especialidad\": \"Lenguaje\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "register"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Listar usuarios",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/usuarios",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "usuarios"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 - Pacientes y cuidadores",
+      "item": [
+        {
+          "name": "Registrar cuidador",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set('cuidadorEmail', `cuidador.${Date.now()}@fundasoft.org`);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Cuidador creado', function () { pm.response.to.have.status(200); });",
+                  "const json = pm.response.json();",
+                  "pm.collectionVariables.set('cuidadorId', json.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombreCompleto\": \"Cuidador Demo\",\n  \"correo\": \"{{cuidadorEmail}}\",\n  \"contrasena\": \"123456\",\n  \"telefono\": \"3001234567\",\n  \"parentesco\": \"Madre\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/cuidadores",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "cuidadores"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Registrar paciente",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const suffix = Date.now();",
+                  "pm.collectionVariables.set('pacienteEmail', `paciente.${suffix}@fundasoft.org`);",
+                  "pm.collectionVariables.set('numeroDocumentoPaciente', `DOC${suffix}`);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Paciente creado', function () { pm.response.to.have.status(200); });",
+                  "const json = pm.response.json();",
+                  "pm.collectionVariables.set('pacienteId', json.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombreCompleto\": \"Paciente Demo\",\n  \"correo\": \"{{pacienteEmail}}\",\n  \"contrasena\": \"123456\",\n  \"fechaNacimiento\": \"2015-05-10\",\n  \"numeroDocumento\": \"{{numeroDocumentoPaciente}}\",\n  \"cuidadorId\": \"{{cuidadorId}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/pacientes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "pacientes"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Asociar cuidador con paciente",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/cuidadores/asociar?pacienteId={{pacienteId}}&cuidadorId={{cuidadorId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "cuidadores",
+                "asociar"
+              ],
+              "query": [
+                {
+                  "key": "pacienteId",
+                  "value": "{{pacienteId}}"
+                },
+                {
+                  "key": "cuidadorId",
+                  "value": "{{cuidadorId}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Listar pacientes",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/pacientes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "pacientes"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 - Tests",
+      "item": [
+        {
+          "name": "Crear test de lenguaje",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Test creado', function () { pm.response.to.have.status(200); });",
+                  "const json = pm.response.json();",
+                  "pm.collectionVariables.set('testId', json.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Test de lenguaje demo\",\n  \"area\": \"Lenguaje\",\n  \"edadMinima\": 1,\n  \"edadMaxima\": 25,\n  \"preguntas\": [\n    {\n      \"texto\": \"Identifica una imagen sencilla\",\n      \"tipo\": \"SELECCION_UNICA\",\n      \"opciones\": [\n        { \"texto\": \"No lo logra\", \"puntaje\": 0 },\n        { \"texto\": \"Lo logra con apoyo\", \"puntaje\": 1 },\n        { \"texto\": \"Lo logra de forma autonoma\", \"puntaje\": 2 }\n      ]\n    },\n    {\n      \"texto\": \"Repite una palabra corta\",\n      \"tipo\": \"SELECCION_UNICA\",\n      \"opciones\": [\n        { \"texto\": \"No lo logra\", \"puntaje\": 0 },\n        { \"texto\": \"Lo logra con apoyo\", \"puntaje\": 1 },\n        { \"texto\": \"Lo logra de forma autonoma\", \"puntaje\": 2 }\n      ]\n    },\n    {\n      \"texto\": \"Comprende una instruccion simple\",\n      \"tipo\": \"SELECCION_UNICA\",\n      \"opciones\": [\n        { \"texto\": \"No lo logra\", \"puntaje\": 0 },\n        { \"texto\": \"Lo logra con apoyo\", \"puntaje\": 1 },\n        { \"texto\": \"Lo logra de forma autonoma\", \"puntaje\": 2 }\n      ]\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/tests",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "tests"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Listar tests",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/tests",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "tests"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Listar tests activos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/tests/activos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "tests",
+                "activos"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 - Evaluaciones",
+      "item": [
+        {
+          "name": "Asignar test a paciente",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Evaluacion asignada', function () { pm.response.to.have.status(200); });",
+                  "const json = pm.response.json();",
+                  "pm.collectionVariables.set('evaluacionId', json.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"pacienteId\": \"{{pacienteId}}\",\n  \"profesionalId\": \"{{profesionalId}}\",\n  \"testId\": \"{{testId}}\",\n  \"observacionesIniciales\": \"Evaluacion inicial demo para lenguaje.\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/evaluaciones",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "evaluaciones"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Registrar respuestas",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"respuestas\": [\n    {\n      \"preguntaId\": \"pregunta-1\",\n      \"opcionSeleccionada\": \"opcion-2\",\n      \"puntaje\": 2\n    },\n    {\n      \"preguntaId\": \"pregunta-2\",\n      \"opcionSeleccionada\": \"opcion-1\",\n      \"puntaje\": 1\n    },\n    {\n      \"preguntaId\": \"pregunta-3\",\n      \"opcionSeleccionada\": \"opcion-2\",\n      \"puntaje\": 2\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/evaluaciones/{{evaluacionId}}/respuestas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "evaluaciones",
+                "{{evaluacionId}}",
+                "respuestas"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Calcular resultado",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/evaluaciones/{{evaluacionId}}/calcular",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "evaluaciones",
+                "{{evaluacionId}}",
+                "calcular"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Consultar historial del paciente",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/evaluaciones/paciente/{{pacienteId}}/historial",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "evaluaciones",
+                "paciente",
+                "{{pacienteId}}",
+                "historial"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 - Informes",
+      "item": [
+        {
+          "name": "Generar informe con IA",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Informe generado', function () { pm.response.to.have.status(200); });",
+                  "const json = pm.response.json();",
+                  "pm.collectionVariables.set('informeId', json.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/informes/evaluacion/{{evaluacionId}}/generar-ia",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "informes",
+                "evaluacion",
+                "{{evaluacionId}}",
+                "generar-ia"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Editar informe",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"contenido\": \"Informe revisado por profesional. Se conserva como orientacion preliminar y no representa diagnostico medico.\",\n  \"comentariosProfesional\": \"Revisado para demo academica.\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/informes/{{informeId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "informes",
+                "{{informeId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Aprobar informe",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/informes/{{informeId}}/aprobar?profesionalId={{profesionalId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "informes",
+                "{{informeId}}",
+                "aprobar"
+              ],
+              "query": [
+                {
+                  "key": "profesionalId",
+                  "value": "{{profesionalId}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Enviar informe por correo",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"correoDestinatario\": \"familia.demo@example.com\",\n  \"mensaje\": \"Envio simulado de informe aprobado.\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/informes/{{informeId}}/enviar-correo",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "informes",
+                "{{informeId}}",
+                "enviar-correo"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Descargar PDF simulado",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/informes/{{informeId}}/pdf",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "informes",
+                "{{informeId}}",
+                "pdf"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "06 - Reglas de negocio / errores esperados",
+      "item": [
+        {
+          "name": "Error: enviar informe no aprobado",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"correoDestinatario\": \"familia.demo@example.com\",\n  \"mensaje\": \"Este request debe fallar si el informe no esta aprobado.\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/informes/{{informeId}}/enviar-correo",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "informes",
+                "{{informeId}}",
+                "enviar-correo"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Error: buscar paciente inexistente",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/pacientes/id-inexistente",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "pacientes",
+                "id-inexistente"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

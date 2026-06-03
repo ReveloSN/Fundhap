@@ -32,3 +32,20 @@ MongoDB debe estar disponible en:
 ```text
 mongodb://localhost:27017/fundasoft_ai
 ```
+
+## Coleccion de Postman
+
+Importa este archivo en Postman:
+
+```text
+postman/FundaSoft-AI.postman_collection.json
+```
+
+Pasos para la demo:
+
+1. Inicia MongoDB en `localhost:27017`.
+2. Inicia el backend con `.\run-backend.cmd`.
+3. En Postman usa **Import** y selecciona la coleccion.
+4. Ejecuta los requests en orden: `01 - Auth y usuarios`, `02 - Pacientes y cuidadores`, `03 - Tests`, `04 - Evaluaciones`, `05 - Informes`.
+
+La coleccion guarda automaticamente variables como `profesionalId`, `pacienteId`, `testId`, `evaluacionId` e `informeId`.
